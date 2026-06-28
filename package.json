@@ -1,0 +1,16 @@
+{
+  "name": "caremesh-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareMesh AI — Aicoo-powered multi-agent healthcare coordination demo",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix shared && npm run build --prefix backend && npm run build --prefix frontend",
+    "start": "npm run start --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b1020;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99, 102, 241, 0.22), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 50%, rgba(20, 184, 166, 0.12), transparent),
+    radial-gradient(ellipse 50% 40% at 0% 80%, rgba(168, 85, 247, 0.1), transparent),
+    linear-gradient(160deg, #0b1020 0%, #121833 45%, #0f1f2e 100%);
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.glass-strong {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #5eead4 0%, #818cf8 50%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Agent network layout */
+.network-panel {
+  position: relative;
+  min-height: 480px;
+  padding: 1.5rem 1rem 3rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(99, 102, 241, 0.08) 0%, transparent 55%),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.network-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.network-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    '. doctor .'
+    'hospital coordinator pharmacy';
+  gap: 1.25rem 0.75rem;
+  align-items: center;
+  justify-items: center;
+  min-height: 420px;
+  padding: 0.5rem 0.25rem;
+}
+
+.network-cell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.network-cell--doctor {
+  grid-area: doctor;
+  padding-bottom: 0.5rem;
+}
+
+.network-cell--coordinator {
+  grid-area: coordinator;
+}
+
+.network-cell--hospital {
+  grid-area: hospital;
+  align-self: end;
+}
+
+.network-cell--pharmacy {
+  grid-area: pharmacy;
+  align-self: end;
+}
+
+.network-route-banner {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 90%;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  font-size: 0.6875rem;
+  color: #99f6e4;
+  white-space: nowrap;
+}
+
+.agent-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.agent-card:hover {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 640px) {
+  .network-panel {
+    min-height: 520px;
+    padding: 2rem 1.5rem 3.25rem;
+  }
+
+  .network-grid {
+    gap: 1.75rem 1.25rem;
+    min-height: 460px;
+  }
+}
+
+@media (max-width: 480px) {
+  .network-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'doctor doctor'
+      'coordinator coordinator'
+      'hospital pharmacy';
+    gap: 1rem;
+    min-height: auto;
+  }
+
+  .network-cell--doctor {
+    padding-bottom: 0;
+  }
+
+  .network-cell--hospital,
+  .network-cell--pharmacy {
+    align-self: start;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
