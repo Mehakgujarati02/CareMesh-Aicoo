@@ -4,6 +4,18 @@
 
 CareMesh AI is **not** another AI chatbot. It demonstrates how **Aicoo orchestrates four specialized agents** across independent organizations to deliver a coordinated care plan.
 
+## What problem my product solves and who it is for
+
+CareMesh AI helps patients quickly navigate healthcare by coordinating multiple specialized AI agents instead of relying on a single chatbot. It is designed for patients seeking medical guidance, healthcare providers, and hospitals that need faster, more organized care coordination.
+
+## Which Aicoo API / infrastructure capabilities is used
+
+CareMesh AI uses Aicoo's agent infrastructure to create independent AI agents with unique identities, coordinate communication between them, route requests based on responsibilities, and share context throughout the workflow. Aicoo enables seamless multi-agent collaboration instead of isolated AI responses.
+
+## What key role Aicoo plays in my product
+
+Aicoo acts as the orchestration layer of CareMesh AI. It coordinates interactions between the Coordinator Agent, Doctor Agent, Hospital Agent, and Pharmacy Agent, ensuring that requests, context, and responses flow between agents to generate a unified care plan.
+
 ## Demo in 60 Seconds
 
 1. Enter symptoms (or click a demo chip)
