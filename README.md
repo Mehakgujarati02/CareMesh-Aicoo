@@ -141,15 +141,6 @@ The `backend/src/aicoo/client.ts` module implements:
 
 Mock mode faithfully simulates Aicoo concepts: agent registry, MCC scoping, routing traces, and workflow state storage.
 
-## Hackathon Pitch Points
-
-1. **Not a chatbot** — visual agent network shows real orchestration
-2. **Aicoo is the coordination layer** — every arrow is an Aicoo-routed context cell
-3. **Cross-org agents** — doctor, hospital, pharmacy from different organizations
-4. **Access-aware context** — each agent only sees permitted fields
-5. **Live workflow timeline** — judges see routing happen in real time
-6. **Polished UX** — glassmorphism, particles, agent personalities
-
 ## License
 
 MIT — built for the AICOO Hackathon demo.
